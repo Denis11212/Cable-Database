@@ -1,1 +1,1 @@
-https://github.com/Denis11212/Cable-Database
+https://denis11212.github.io/Cable-Database/
