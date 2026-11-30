@@ -1,0 +1,1581 @@
+[
+  {
+    "id": "samsung-ep-dn975",
+    "name": "Samsung EP-DN975",
+    "brand": "Samsung",
+    "model": "EP-DN975",
+    "length_m": 1,
+    "rated_power_w": 100,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 4, "voltage_source_v": 9.28, "voltage_device_v": 9 },
+          { "current_a": 5, "voltage_source_v": 8.71, "voltage_device_v": 8.2 },
+          { "current_a": 5.1, "voltage_source_v": 19.68, "voltage_device_v": 19.18 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK C2 Pro", "setup": "Cuktech AD1003EU", "value_mohm": 84 },
+          { "tool": "ALIENTEK OA1", "value_mohm": 92 }
+        ],
+        "emarker_kws": {
+          "header": "0xFF00A041",
+          "cable_type": "Passive",
+          "id_header": "0x180004E8",
+          "cert_stat": "USB2.0",
+          "max_vbus_handling": "0x00000000",
+          "max_vbus": "20V 5A",
+          "cable_latency": "0-1m",
+          "product_vdo": "0x30082040",
+          "vendor": "0x04E8"
+        },
+        "emarker_alientek": {
+          "power": "100W",
+          "pd_version": "PD3.0",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x180004E8",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0xA0680000",
+          "length": "<1m",
+          "hw_fw": "HW:03 FW:00",
+          "cable_vdo": "0x30082040",
+          "vid": "0x04E8 Samsung"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hoco-x115",
+    "name": "Hoco X115",
+    "brand": "Hoco",
+    "model": "X115",
+    "length_m": 1,
+    "rated_power_w": 240,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5, "voltage_source_v": 8.75, "voltage_device_v": 8.17 },
+          { "current_a": 5.09, "voltage_source_v": 19.68, "voltage_device_v": 19.1 }
+        ],
+        "resistance": [],
+        "emarker_kws": {
+          "header": "0xFF00A841",
+          "cable_type": "Passive",
+          "id_header": "0x18600000",
+          "cert_stat": "USB2.0",
+          "max_vbus_handling": "0x00000000",
+          "max_vbus": "50V 5A",
+          "cable_latency": "1-2m EPR",
+          "product_vdo": "0x000A4640",
+          "vendor": "0x0000"
+        },
+        "emarker_alientek": null
+      }
+    ]
+  },
+  {
+    "id": "ugreen-us535",
+    "name": "Ugreen US535",
+    "brand": "Ugreen",
+    "model": "US535",
+    "length_m": 2,
+    "rated_power_w": 240,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5, "voltage_source_v": 9.4, "voltage_device_v": 8.7 },
+          { "current_a": 4.2, "voltage_source_v": 9.5, "voltage_device_v": 8.87 },
+          { "current_a": 4.96, "voltage_source_v": 8.79, "voltage_device_v": 8 },
+          { "current_a": 5.095, "voltage_source_v": 19.65, "voltage_device_v": 18.93 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK C2 Pro", "setup": "Cuktech AD1003EU", "value_mohm": 125 }
+        ],
+        "emarker_kws": {
+          "header": "0xFF00A041",
+          "cable_type": "Passive",
+          "id_header": "0x18000000",
+          "cert_stat": "USB2.0",
+          "max_vbus_handling": "0x00000000",
+          "max_vbus": "50V 5A",
+          "cable_latency": "1-2m EPR",
+          "product_vdo": "0x000A4640",
+          "vendor": "0x0000"
+        },
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x18000000",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x00000000",
+          "length": "2m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x000A4640",
+          "vid": "0x0000"
+        },
+        "charging_tests": [
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на коврике для мыши",
+            "initial_battery_pct": null,
+            "test_no": 1,
+            "points": [
+              { "time_min": 5.5, "current_a": 5, "temp_connector_c": 34, "battery_pct": null, "note": "" },
+              { "time_min": 9, "current_a": 5, "temp_connector_c": 35.5, "battery_pct": null, "note": "" },
+              { "time_min": 12, "current_a": 5, "temp_connector_c": 35.5, "temp_phone_c": 35.5, "battery_pct": null, "note": "" },
+              { "time_min": 15.5, "current_a": 5, "temp_connector_c": 37, "temp_phone_c": 37.3, "battery_pct": null, "note": "" },
+              { "time_min": 16, "current_a": 3, "battery_pct": 61, "note": "На 16 минуте уже был троттлинг до 3А, но когда было 14 минут троттлинга всё ещё не было" }
+            ]
+          },
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Охлаждался перекладыванием по столу",
+            "initial_battery_pct": 60,
+            "test_no": 2,
+            "points": [
+              { "time_min": 0, "current_a": 3.45, "note": "Подключив зарядку, получил максимум 3.45 А. Тут, по идее троттлинг всё-таки был, хоть и слабый" }
+            ]
+          },
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Охлаждался перекладыванием по столу",
+            "initial_battery_pct": 55,
+            "test_no": 3,
+            "points": [
+              { "time_min": 0, "current_a": 5, "battery_pct": 75, "note": "получил ток в 5А почти, пока аккумулятор не зарядился до 75%, на которых упало до 3.5А" }
+            ]
+          },
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на коврике для мыши",
+            "initial_battery_pct": 10,
+            "test_no": 4,
+            "points": [
+              { "time_min": 0, "current_a": null, "note": "чтобы выйти на 5А смартфону нужно приблизительно 40 секунд" },
+              { "time_min": 4.5, "current_a": 5, "temp_connector_c": 30.5, "temp_phone_c": 29 },
+              { "time_min": 7, "current_a": 5, "temp_connector_c": 32.5, "temp_phone_c": 31.4 },
+              { "time_min": 10.5, "current_a": 5, "temp_connector_c": 34.1, "temp_phone_c": 33.5 },
+              { "time_min": 14, "current_a": 5, "temp_connector_c": 34.6, "temp_phone_c": 34.8 },
+              { "time_min": 16.5, "current_a": 5, "temp_connector_c": 34.9, "temp_phone_c": 35.2 },
+              { "time_min": 19, "current_a": 5, "temp_connector_c": 35.8, "temp_phone_c": 36.7 },
+              { "time_min": 21, "current_a": 4.9, "temp_connector_c": 36, "temp_phone_c": 37.2 },
+              { "time_min": 21.5, "current_a": 3, "battery_pct": 76, "note": "троттлинг до тока 3А" },
+              { "time_min": 22, "current_a": 4 },
+              { "time_min": 23, "battery_pct": 78 }
+            ]
+          },
+          {
+            "device": "Samsung Galaxy S26 Ultra",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на коврике для мыши",
+            "initial_battery_pct": 19,
+            "test_no": 1,
+            "points": [
+              { "time_min": 5, "current_a": 3, "temp_connector_c": 30, "temp_area_c": 31.5 },
+              { "time_min": 6, "current_a": 2, "battery_pct": 38, "temp_battery_c": 39.6 },
+              { "time_min": 12.5, "current_a": 2, "temp_connector_c": 29.5, "temp_area_c": 32, "battery_pct": 56 },
+              { "time_min": null, "current_a": 0.5, "battery_pct": 59, "note": "включил дисплей смартфона и температура аккумулятора, наверное, стала больше 40 °C, соответственно ток зарядки упал" },
+              { "time_min": null, "current_a": 2, "note": "стоило охладить телефон (я подул на него) и ток опять поднялся до 2А" },
+              { "time_min": null, "current_a": 1.7, "battery_pct": 63 },
+              { "time_min": null, "battery_pct": 71, "note": "выткнул устройство из зарядки" }
+            ]
+          },
+          {
+            "device": "Samsung Galaxy S26 Ultra",
+            "orientation": "normal",
+            "conditions": "Охладил телефон и воткнул кабель",
+            "initial_battery_pct": 71,
+            "test_no": 2,
+            "points": [
+              { "time_min": 0, "current_a": 1.1, "temp_battery_c": 33.5, "note": "Ток возрос до 1.1А и больше не растёт почему-то. Странно" },
+              { "time_min": null, "current_a": 1.1, "battery_pct": 75, "note": "Так и добил до 75% с таким током. Видимо какой-то умный алгоритм" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "commo-jelly",
+    "name": "Commo Jelly (CBLSL100-CC-32-CGR)",
+    "brand": "Commo",
+    "model": "Jelly",
+    "part_number": "CBLSL100-CC-32-CGR",
+    "length_m": 3.2,
+    "rated_power_w": 100,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5, "voltage_source_v": 9.3, "voltage_device_v": 8.17 },
+          { "current_a": 5, "voltage_source_v": 9.44, "voltage_device_v": 8.29 },
+          { "current_a": 5.093, "voltage_source_v": 19.68, "voltage_device_v": 18.535 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK C2 Pro", "setup": "Cuktech AD1003EU", "value_mohm": 191 },
+          { "tool": "ALIENTEK OA1", "value_mohm": 220 }
+        ],
+        "emarker_kws": {
+          "header": "0xFF00A841",
+          "cable_type": "Passive",
+          "id_header": "0x18600000",
+          "cert_stat": "USB2.0",
+          "max_vbus_handling": "0x00000000",
+          "max_vbus": "20V 5A",
+          "cable_latency": "1-2m",
+          "product_vdo": "0x00084040",
+          "vendor": "0x0000"
+        },
+        "emarker_alientek": {
+          "power": "100W",
+          "pd_version": "PD3.0",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x18600000",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x00000000",
+          "length": "2m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x00084040",
+          "vid": "0x0000"
+        },
+        "charging_tests": [
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на коврике для мыши",
+            "initial_battery_pct": 12,
+            "test_no": 1,
+            "points": [
+              { "time_min": 4.5, "current_a": 5, "temp_connector_c": 32, "temp_phone_c": 31 },
+              { "time_min": 14, "current_a": 5, "temp_connector_c": 38, "temp_phone_c": 37.1 },
+              { "time_min": 16.5, "current_a": 3, "note": "ток упал до 3А" },
+              { "time_min": 18, "current_a": 3, "temp_connector_c": 37.1, "temp_phone_c": 37.5, "battery_pct": 64 }
+            ]
+          },
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на коврике для мыши",
+            "initial_battery_pct": 10,
+            "test_no": 2,
+            "points": [
+              { "time_min": 0, "current_a": null, "note": "первичное согласование составило около 40 секунд для выхода на 5А" },
+              { "time_min": 4, "current_a": 5, "temp_connector_c": 33.5, "temp_phone_c": 30.4 },
+              { "time_min": 6.5, "current_a": 5, "temp_connector_c": 35.8, "temp_phone_c": 33.5 },
+              { "time_min": 8.5, "current_a": 5, "temp_connector_c": 37, "temp_phone_c": 35.1 },
+              { "time_min": 11, "current_a": 5, "temp_connector_c": 38.4, "temp_phone_c": 36.7 },
+              { "time_min": 15.25, "current_a": 5, "temp_connector_c": 39, "temp_phone_c": 37.5 },
+              { "time_min": 16, "current_a": 3, "note": "троттлинг до 3А" },
+              { "time_min": 18, "current_a": 3, "temp_connector_c": 36, "temp_phone_c": 37.4, "battery_pct": 62 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tooki-x111c4",
+    "name": "Tooki X111C4",
+    "brand": "Tooki",
+    "model": "X111C4",
+    "length_m": 3,
+    "rated_power_w": 240,
+    "instances": [
+      {
+        "id": "a",
+        "note": "кабель с дисплеем на одном конце",
+        "voltage_drop": [
+          { "current_a": 4.2, "voltage_source_v": 9.9, "voltage_device_v": 9.2, "notes": "встроенный дисплей, с него взял показатель напряжения у устройства" },
+          { "current_a": 5, "voltage_source_v": 20.31, "voltage_device_v": 19.31 },
+          { "current_a": 4.96, "voltage_source_v": 9.12, "voltage_device_v": 8.1, "notes": "внешние тестеры для замера" },
+          { "current_a": 4.96, "voltage_source_v": 9.25, "voltage_device_v": 8.2 },
+          { "current_a": 5.094, "voltage_source_v": 19.65, "voltage_device_v": 18.61 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK C2 Pro", "setup": "Cuktech AD1003EU", "value_mohm": 173 }
+        ],
+        "emarker_kws": {
+          "header": "0xFF00A841",
+          "cable_type": "Passive",
+          "id_header": "0x18600000",
+          "cert_stat": "USB2.0",
+          "max_vbus_handling": "0x00000000",
+          "max_vbus": "50V 5A",
+          "cable_latency": "1-2m EPR",
+          "product_vdo": "0x000A4640",
+          "vendor": "0x0000"
+        },
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x18600000",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x00000000",
+          "length": "2m",
+          "hw_fw": "HW:0f FW:0f",
+          "cable_vdo": "0x000A4640",
+          "vid": "0x0000"
+        },
+        "charging_tests": [
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на коврике для мыши. Температура дисплея и область вокруг при этом сильно больше 45 °C толком и не возрастала",
+            "initial_battery_pct": null,
+            "test_no": 1,
+            "points": [
+              { "time_min": 5.5, "current_a": 5, "temp_display_min_c": 38, "temp_display_max_c": 40 },
+              { "time_min": 9, "current_a": 5, "temp_display_min_c": 43, "temp_display_max_c": 45 },
+              { "time_min": 12, "current_a": 5, "temp_display_min_c": 43, "temp_display_max_c": 45 },
+              { "time_min": 13, "current_a": 3, "battery_pct": 45, "note": "После 45%, но это от нагрева видимо аккумулятора (что-то около 40 градусов там было) ток упал до 3А" }
+            ]
+          },
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "старался охлаждать, перекладывая на холодную поверхность",
+            "initial_battery_pct": 54,
+            "test_no": 2,
+            "points": [
+              { "time_min": 6, "temp_connector_c": 45, "temp_connector_c_max": 46, "note": "небольшая чёрная плашка, которая контактирует с железкой у разъёма" },
+              { "time_min": null, "battery_pct": 70, "note": "заряд под конец тестов был больше 70% и на таком заряде даже при низкой температуре зарядки ток начал понемногу падать" }
+            ]
+          },
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на коврике для мыши",
+            "initial_battery_pct": 7,
+            "test_no": 3,
+            "points": [
+              { "time_min": 3, "current_a": 5, "temp_display_c": 38, "temp_area_c": 37, "temp_connector_c": 34.5 },
+              { "time_min": 5.5, "current_a": 5, "temp_display_c": 43, "temp_area_c": 42, "temp_connector_c": 37.5 },
+              { "time_min": 9.5, "current_a": 5, "temp_display_c": 47, "temp_area_c": 45, "temp_connector_c": 40.5 },
+              { "time_min": 12, "current_a": 5, "temp_display_c": 47, "temp_area_c": 44, "temp_connector_c": 41 },
+              { "time_min": 13, "current_a": 3, "note": "упала скорость зарядки до 3А" },
+              { "time_min": 14.5, "current_a": 3, "temp_display_c": 43, "temp_area_c": 42, "temp_connector_c": 39.5 },
+              { "time_min": 16.5, "current_a": 5, "note": "скорость возросла до 5А опять" },
+              { "time_min": 17, "current_a": 3, "note": "скорость упала до 3А" },
+              { "time_min": 18, "current_a": 3, "temp_display_c": 43, "temp_area_c": 41.5, "temp_connector_c": 39.5 },
+              { "time_min": 20.5, "current_a": 3, "temp_display_c": 39.2, "temp_area_c": 40.5, "temp_connector_c": 39 },
+              { "time_min": 22, "current_a": 3, "temp_display_c": 40.5, "temp_area_c": 39.5, "temp_connector_c": 39.5, "battery_pct": 66 }
+            ]
+          },
+          {
+            "device": "Samsung Galaxy S26 Ultra",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на коврике для мыши",
+            "initial_battery_pct": 9,
+            "test_no": 1,
+            "points": [
+              { "time_min": 3.5, "current_a": 3, "temp_display_c": 35.2, "temp_area_c": 35, "temp_connector_c": 32.2 },
+              { "time_min": 5, "current_a": 2.5, "note": "упала мощность до приблизительно 2.5А" },
+              { "time_min": 6, "current_a": 2, "note": "упала мощность до приблизительно 2А" },
+              { "time_min": 7, "current_a": 2.4, "note": "чуть возросла мощность" },
+              { "time_min": 8.5, "temp_connector_c": 34.3, "temp_area_c": 36, "temp_display_c": 37.1 },
+              { "time_min": 11, "current_a": 2, "temp_connector_c": 35.5, "temp_area_c": 36.5, "temp_display_c": 37.5, "battery_pct": 46, "note": "температура аккумулятора около 40 градусов" }
+            ]
+          },
+          {
+            "device": "Samsung Galaxy S26 Ultra",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на столе и охлаждался перекладыванием",
+            "initial_battery_pct": 46,
+            "test_no": 2,
+            "points": [
+              { "time_min": 1, "current_a": 2.5 },
+              { "time_min": 1.5, "current_a": 2, "note": "Мощность сначала упала до 1.1А, затем возросла опять плавно до 2А" },
+              { "time_min": 6.5, "current_a": 2, "temp_display_c": 34.5, "temp_area_c": 33.8, "temp_connector_c": 31.5 },
+              { "time_min": 9, "current_a": 1.8, "note": "Ток упал до 1.8А, а затем даже 1.7А, 1.5А" },
+              { "time_min": 12, "current_a": 1.5, "temp_display_c": 37, "temp_area_c": 36, "temp_connector_c": 33.6, "battery_pct": 70, "note": "ток уже упал до 1.3А к 75%" }
+            ]
+          },
+          {
+            "device": "OnePlus 13",
+            "orientation": "reversed",
+            "conditions": "переткнул кабель дисплеем ближе к зарядке, ток бежит в другом направлении",
+            "initial_battery_pct": 14,
+            "test_no": 1,
+            "notes": "проверил после приблизительно 15 минут температуру крышки стороны кабеля с дисплеем (которая была возле блока зарядки), она была что-то около 50 °C",
+            "points": [
+              { "time_min": 5.5, "current_a": 5, "temp_connector_c": 32.2, "temp_phone_c": 33.5 },
+              { "time_min": 8.33, "current_a": 5, "temp_connector_c": 33.5, "temp_phone_c": 34 },
+              { "time_min": 10.5, "current_a": 5, "temp_connector_c": 34, "temp_phone_c": 35.7 },
+              { "time_min": 12.5, "current_a": 5, "temp_connector_c": 34.8, "temp_phone_c": 36.5 },
+              { "time_min": 15.5, "current_a": 5, "temp_connector_c": 35.5, "temp_phone_c": 38 },
+              { "time_min": 16, "current_a": 3, "battery_pct": 60, "note": "Ток почему-то упал до 3А. Иногда ток возрастал временами до 4.5А, затем неожиданно опять поднялся до 5А" },
+              { "time_min": 17.5, "current_a": 5, "note": "Ток сам почему-то поднялся до 5А опять" },
+              { "time_min": 19.5, "current_a": 5, "temp_connector_c": 34.7, "temp_phone_c": 38.2 },
+              { "time_min": 20, "current_a": 3, "battery_pct": 70, "note": "Ток опять упал до 3А" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "commo-range",
+    "name": "Commo Range (CBLPW240-CC-22-NGR)",
+    "brand": "Commo",
+    "model": "Range",
+    "part_number": "CBLPW240-CC-22-NGR",
+    "length_m": 2.2,
+    "rated_power_w": 240,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5, "voltage_source_v": 20.36, "voltage_device_v": 19.64 },
+          { "current_a": 4.97, "voltage_source_v": 8.75, "voltage_device_v": 8.03 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK C2 Pro", "setup": "Ugreen X757", "value_mohm": 118 },
+          { "tool": "ALIENTEK OA1", "value_mohm": 128 }
+        ],
+        "emarker_kws": {
+          "header": "0xFF00A041",
+          "cable_type": "Passive",
+          "id_header": "0x1860315C",
+          "cert_stat": "USB2.0",
+          "max_vbus_handling": "0x00000000",
+          "max_vbus": "50V 5A",
+          "cable_latency": "1-2m EPR",
+          "product_vdo": "0x000A4640",
+          "vendor": "YiChong"
+        },
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x1860315C",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x00000000",
+          "length": "2m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x000A4640",
+          "vid": "0x315c"
+        },
+        "charging_tests": [
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на коврике для мыши. Температура в помещении была 25 градусов",
+            "initial_battery_pct": 5,
+            "test_no": 1,
+            "points": [
+              { "time_min": 4.5, "current_a": 5, "temp_connector_c": 31.5, "temp_phone_c": 30.1 },
+              { "time_min": 7, "current_a": 5, "temp_connector_c": 33.3, "temp_phone_c": 33 },
+              { "time_min": 9.33, "current_a": 5, "temp_connector_c": 35, "temp_phone_c": 34.6 },
+              { "time_min": 12, "current_a": 5, "temp_connector_c": 35.5, "temp_phone_c": 36.5 },
+              { "time_min": 14.33, "current_a": 5, "temp_connector_c": 36.1, "temp_phone_c": 37.6 },
+              { "time_min": 16.5, "current_a": 3, "note": "ток упал до 3А" },
+              { "time_min": 17.5, "current_a": 3, "battery_pct": 60 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "baseus-dura",
+    "name": "Baseus Dura (P10377803U03-00)",
+    "brand": "Baseus",
+    "model": "Dura",
+    "part_number": "P10377803U03-00",
+    "length_m": 1,
+    "rated_power_w": 240,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 4.96, "voltage_source_v": 20.4, "voltage_device_v": 19.8 },
+          { "current_a": 4.98, "voltage_source_v": 20.35, "voltage_device_v": 19.79, "notes": "после перетыкания кабеля" },
+          { "current_a": 5, "voltage_source_v": 8.62, "voltage_device_v": 8.05 }
+        ],
+        "resistance": [],
+        "emarker_kws": {
+          "header": "0xFF00A841",
+          "cable_type": "Passive",
+          "id_header": "0x1800315B",
+          "cert_stat": "USB2.0",
+          "max_vbus_handling": "0x00000000",
+          "max_vbus": "50V 5A",
+          "cable_latency": "0-1m EPR",
+          "product_vdo": "0x000A2640",
+          "vendor": "0x315B"
+        },
+        "emarker_alientek": null
+      }
+    ]
+  },
+  {
+    "id": "cuktech-ad1003eu-cable",
+    "name": "Комплектный к Cuktech AD1003EU",
+    "brand": "Cuktech",
+    "model": "AD1003EU cable",
+    "length_m": 1.5,
+    "rated_power_w": null,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5, "voltage_source_v": 20.36, "voltage_device_v": 19.7 },
+          { "current_a": 5, "voltage_source_v": 9.02, "voltage_device_v": 8.35 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK C2 Pro", "setup": "Cuktech AD1003EU", "value_mohm": 114 },
+          { "tool": "ALIENTEK OA1", "value_mohm": 133 }
+        ],
+        "emarker_kws": {
+          "header": "0xFF00A041",
+          "cable_type": "Passive",
+          "id_header": "0x18602B01",
+          "cert_stat": "USB2.0",
+          "max_vbus_handling": "0x00000A31",
+          "max_vbus": "50V 5A",
+          "cable_latency": "1-2m EPR",
+          "product_vdo": "0x000A4640",
+          "vendor": "Cuktech"
+        },
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x18602B01",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x40516910",
+          "length": "2m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x000A4640",
+          "vid": "0x2b01 Zimi"
+        },
+        "charging_tests": [
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на коврике для мыши",
+            "initial_battery_pct": 10,
+            "test_no": 1,
+            "points": [
+              { "time_min": 3.5, "current_a": 5, "temp_connector_c": 31.5, "temp_phone_c": 30 },
+              { "time_min": 5.5, "current_a": 5, "temp_connector_c": 34.3, "temp_phone_c": 32 },
+              { "time_min": 8.5, "current_a": 5, "temp_connector_c": 35.5, "temp_phone_c": 33.5 },
+              { "time_min": 17, "current_a": 5, "temp_connector_c": 38, "temp_phone_c": 38 },
+              { "time_min": 19, "current_a": 3, "battery_pct": 69, "note": "упало ровно на 19 минуте заметил" },
+              { "time_min": 20.33, "current_a": 3, "temp_connector_c": 36.6, "temp_phone_c": 37.6 },
+              { "time_min": 20.67, "current_a": 5, "note": "опять ток возрос до 5А, но затем опять через время упал до 4А" },
+              { "time_min": 24, "battery_pct": 81 }
+            ]
+          },
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на коврике для мыши",
+            "initial_battery_pct": 12,
+            "test_no": 2,
+            "points": [
+              { "time_min": 3.5, "current_a": 5, "temp_connector_c": 31, "temp_phone_c": 27 },
+              { "time_min": 7.33, "current_a": 5, "temp_connector_c": 35, "temp_phone_c": 32.5 },
+              { "time_min": 11, "current_a": 5, "temp_connector_c": 37, "temp_phone_c": 35.1 },
+              { "time_min": 14, "current_a": 5, "temp_connector_c": 37, "temp_phone_c": 35.8 },
+              { "time_min": 16, "current_a": 5, "temp_connector_c": 38.5, "temp_phone_c": 37.3 },
+              { "time_min": 17.5, "current_a": 5, "temp_connector_c": 39, "temp_phone_c": 38 },
+              { "time_min": 18.67, "current_a": 3, "note": "ток упал до 3А" },
+              { "time_min": 20.5, "current_a": 3, "temp_connector_c": 37.7, "temp_phone_c": 37 },
+              { "time_min": 20.67, "current_a": 5, "note": "ток опять 5А" },
+              { "time_min": 21.5, "battery_pct": 76 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jeyi-asm2464-fan-cable",
+    "name": "Комплектный к JEYI ASM2464 Fan",
+    "brand": "JEYI",
+    "model": "ASM2464 Fan cable",
+    "length_m": 0.5,
+    "rated_power_w": null,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 4.93, "voltage_source_v": 19.9, "voltage_device_v": 19.39 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK C2 Pro", "setup": "Cuktech AD1003EU", "value_mohm": 77 },
+          { "tool": "ALIENTEK OA1", "value_mohm": 72 }
+        ],
+        "emarker_kws": {
+          "header": "0xFF00A041",
+          "cable_type": "Passive TBT4",
+          "id_header": "0x1C00315C",
+          "cert_stat": "USB4Gen3",
+          "max_vbus_handling": "0x00000000",
+          "max_vbus": "50V 5A",
+          "cable_latency": "0-1m EPR",
+          "product_vdo": "0x00022643",
+          "vendor": "YiChong"
+        },
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "40Gbps",
+          "id_header": "0x1c00315c",
+          "cert_stat": "USB4 Gen3 / TBT3/4 40Gbps",
+          "product": "0x00000000",
+          "length": "<1m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x00022643",
+          "vid": "0x315c",
+          "svid": "0x80870000",
+          "modes": "0x00030001"
+        }
+      }
+    ]
+  },
+  {
+    "id": "ult-unite-40gbps",
+    "name": "Ult-unite 40Gbps",
+    "brand": "Ult-unite",
+    "model": "40Gbps",
+    "length_m": 1.3,
+    "rated_power_w": 100,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 4.98, "voltage_source_v": 9.55, "voltage_device_v": 8.5 },
+          { "current_a": 5.092, "voltage_source_v": 19.68, "voltage_device_v": 18.565 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK C2 Pro", "setup": "Cuktech AD1003EU", "value_mohm": 288 },
+          { "tool": "ALIENTEK OA1", "value_mohm": 400 }
+        ],
+        "emarker_kws": {
+          "header": "0xFF00A041",
+          "cable_type": "Passive",
+          "id_header": "0x18600000",
+          "cert_stat": "USB4Gen3",
+          "max_vbus_handling": "0x00011020",
+          "max_vbus": "20V 5A",
+          "cable_latency": "1-2m",
+          "product_vdo": "0x00084043",
+          "vendor": "0x0000"
+        },
+        "emarker_alientek": {
+          "power": "100W",
+          "pd_version": "PD3.0",
+          "cable_type": "Passive",
+          "speed": "40Gbps",
+          "id_header": "0x18600000",
+          "cert_stat": "USB4 Gen3 / USB4 Gen3",
+          "product": "0x00000000",
+          "length": "2m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x00084043",
+          "vid": "0x0000"
+        }
+      }
+    ]
+  },
+  {
+    "id": "samsung-official-3a-cable",
+    "name": "Комплектный кабель к смартфону Samsung официальный 3A",
+    "brand": "Samsung",
+    "model": "Official 3A cable",
+    "length_m": 1.8,
+    "rated_power_w": 60,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 2.53, "voltage_source_v": 18.75, "voltage_device_v": 18.15 },
+          { "current_a": 2.99, "voltage_source_v": 8.75, "voltage_device_v": 8.11 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK C2 Pro", "setup": "Ugreen X757", "value_mohm": 212 },
+          { "tool": "ALIENTEK OA1", "value_mohm": 215 }
+        ],
+        "emarker_kws": null,
+        "emarker_alientek": null
+      }
+    ]
+  },
+  {
+    "id": "samsung-ep-dx510",
+    "name": "Samsung EP-DX510",
+    "brand": "Samsung",
+    "model": "EP-DX510",
+    "length_m": 1.8,
+    "rated_power_w": 100,
+    "instances": [
+      {
+        "id": "a",
+        "note": "предположительно подделка/реплика",
+        "voltage_drop": [
+          { "current_a": 5.09, "voltage_source_v": 19.84, "voltage_device_v": 18.92 },
+          { "current_a": 5, "voltage_source_v": 9.5, "voltage_device_v": 8.62 }
+        ],
+        "resistance": [],
+        "emarker_kws": {
+          "header": "0xFF00A841",
+          "cable_type": "Passive",
+          "id_header": "0x18600000",
+          "cert_stat": "USB2.0",
+          "max_vbus_handling": "0x00000000",
+          "max_vbus": "50V 5A",
+          "cable_latency": "1-2m EPR",
+          "product_vdo": "0x000A4640",
+          "vendor": "0x0000"
+        },
+        "emarker_alientek": null,
+        "charging_tests": [
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на коврике для мыши",
+            "initial_battery_pct": 6,
+            "test_no": 1,
+            "notes": "с этим кабелем ещё странность в том, что e-marker вендора нету, а кабель вообще сертифицирован как 50В 5А EPR",
+            "points": [
+              { "time_min": 4, "current_a": 5, "temp_connector_c": 31, "temp_phone_c": 30.2 },
+              { "time_min": 7, "current_a": 5, "temp_connector_c": 33.8, "temp_phone_c": 33.5 },
+              { "time_min": 9, "current_a": 5, "temp_cable_c": 34, "note": "Температура кабеля почти 34 °C" },
+              { "time_min": 10, "current_a": 5, "temp_connector_c": 35, "temp_phone_c": 35.2 },
+              { "time_min": 13, "current_a": 5, "temp_connector_c": 36, "temp_phone_c": 37.2 },
+              { "time_min": 15, "current_a": 5, "temp_connector_c": 36, "temp_phone_c": 38 },
+              { "time_min": 17.5, "current_a": 3, "temp_cable_c": 34, "note": "мощность зарядки упала, температура кабеля по прежнему приблизительно 34 градуса" },
+              { "time_min": 18.5, "current_a": 3, "temp_connector_c": 35, "temp_phone_c": 38.2 },
+              { "time_min": 19.5, "battery_pct": 63 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "note": "белый с повреждённой оболочкой",
+        "voltage_drop": [
+          { "current_a": 5.095, "voltage_source_v": 19.65, "voltage_device_v": 18.951 }
+        ],
+        "resistance": [],
+        "emarker_kws": {
+          "header": "0xFF00A041",
+          "cable_type": "Passive",
+          "id_header": "0x180004E8",
+          "cert_stat": "USB2.0",
+          "max_vbus_handling": "0x00000000",
+          "max_vbus": "20V 5A",
+          "cable_latency": "1-2m",
+          "product_vdo": "0x20084040",
+          "vendor": "0x04E8"
+        },
+        "emarker_alientek": null
+      }
+    ]
+  },
+  {
+    "id": "samsung-ep-t4510-cable",
+    "name": "Samsung комплектный к EP-T4510",
+    "brand": "Samsung",
+    "model": "EP-T4510 cable",
+    "length_m": 1.8,
+    "rated_power_w": 100,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 4.95, "voltage_source_v": 9.09, "voltage_device_v": 8.4 },
+          { "current_a": 5.095, "voltage_source_v": 19.65, "voltage_device_v": 18.964 },
+          { "current_a": 4.92, "voltage_source_v": 8.94, "voltage_device_v": 8.24 }
+        ],
+        "resistance": [],
+        "emarker_kws": {
+          "header": "0xFF00A041",
+          "cable_type": "Passive",
+          "id_header": "0x180004E8",
+          "cert_stat": "USB2.0",
+          "max_vbus_handling": "0x00000000",
+          "max_vbus": "20V 5A",
+          "cable_latency": "1-2m",
+          "product_vdo": "0x20084040",
+          "vendor": "0x04E8"
+        },
+        "emarker_alientek": null,
+        "charging_tests": [
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на коврике для мыши",
+            "initial_battery_pct": 10,
+            "test_no": 1,
+            "points": [
+              { "time_min": 3.17, "current_a": 5, "temp_connector_c": 29.5, "temp_phone_c": 29 },
+              { "time_min": 6, "current_a": 5, "temp_connector_c": 32, "temp_phone_c": 31.5 },
+              { "time_min": 8.5, "current_a": 5, "temp_connector_c": 33, "temp_phone_c": 33 },
+              { "time_min": 10, "current_a": 5, "temp_connector_c": 33, "temp_phone_c": 33.8 },
+              { "time_min": 12.5, "current_a": 5, "temp_connector_c": 34, "temp_phone_c": 35 },
+              { "time_min": 15, "current_a": 5, "temp_connector_c": 34.5, "temp_phone_c": 36.2 },
+              { "time_min": 17.5, "current_a": 5, "temp_connector_c": 34.5, "temp_phone_c": 37.4 },
+              { "time_min": 19.5, "current_a": 3, "note": "Ток упал до 3А" },
+              { "time_min": 20.67, "current_a": 3, "battery_pct": 69 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 4.98, "voltage_source_v": 9.06, "voltage_device_v": 8.35 },
+          { "current_a": 5.096, "voltage_source_v": 19.65, "voltage_device_v": 18.935 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK C2 Pro", "setup": "Ugreen X757", "value_mohm": 121 },
+          { "tool": "ALIENTEK OA1", "value_mohm": 131 }
+        ],
+        "emarker_kws": {
+          "header": "0xFF00A041",
+          "cable_type": "Passive",
+          "id_header": "0x180004E8",
+          "cert_stat": "USB2.0",
+          "max_vbus_handling": "0x00000000",
+          "max_vbus": "20V 5A",
+          "cable_latency": "1-2m",
+          "product_vdo": "0x20084040",
+          "vendor": "0x04E8"
+        },
+        "emarker_alientek": {
+          "power": "100W",
+          "pd_version": "PD3.0",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x186004E8",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0xA0690000",
+          "length": "2m",
+          "hw_fw": "HW:02 FW:00",
+          "cable_vdo": "0x20084040",
+          "vid": "0x04e8 Samsung"
+        }
+      },
+      {
+        "id": "c",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5, "voltage_source_v": 8.8, "voltage_device_v": 8.08 }
+        ],
+        "resistance": [],
+        "emarker_kws": null,
+        "emarker_alientek": null
+      },
+      {
+        "id": "d",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5, "voltage_source_v": 8.9, "voltage_device_v": 8.17 }
+        ],
+        "resistance": [],
+        "emarker_kws": null,
+        "emarker_alientek": null
+      }
+    ]
+  },
+  {
+    "id": "ulefone-armor-28-ultra-thermal-cable",
+    "name": "Комплектный к Ulefone Armor 28 Ultra Thermal",
+    "brand": "Ulefone",
+    "model": "Armor 28 Ultra Thermal cable",
+    "length_m": 1,
+    "rated_power_w": null,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5.096, "voltage_source_v": 19.65, "voltage_device_v": 18.95 },
+          { "current_a": 5, "voltage_source_v": 8.92, "voltage_device_v": 8.22 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK C2 Pro", "setup": "Cuktech AD1003EU", "value_mohm": 116 },
+          { "tool": "ALIENTEK OA1", "value_mohm": 115 }
+        ],
+        "emarker_kws": {
+          "header": "0xFF00A841",
+          "cable_type": "Passive",
+          "id_header": "0x18600000",
+          "cert_stat": "USB3.2Gen2",
+          "max_vbus_handling": "0x00000000",
+          "max_vbus": "20V 5A",
+          "cable_latency": "1-2m",
+          "product_vdo": "0x00084042",
+          "vendor": "0x0000"
+        },
+        "emarker_alientek": {
+          "power": "100W",
+          "pd_version": "PD3.0",
+          "cable_type": "Passive",
+          "speed": "20Gbps",
+          "id_header": "0x18600000",
+          "cert_stat": "USB3.2 Gen2 / USB4 Gen2",
+          "product": "0x00000000",
+          "length": "2m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x00084042",
+          "vid": "0x0000"
+        }
+      }
+    ]
+  },
+  {
+    "id": "anker-b2697-cable",
+    "name": "Anker комплектный к B2697",
+    "brand": "Anker",
+    "model": "B2697 cable",
+    "length_m": 1.5,
+    "rated_power_w": 240,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5.09, "voltage_source_v": 19.67, "voltage_device_v": 19.09 },
+          { "current_a": 5, "voltage_source_v": 8.7, "voltage_device_v": 8.1 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK C2 Pro", "setup": "Ugreen X757", "value_mohm": 92 },
+          { "tool": "ALIENTEK C2 Pro", "setup": "Cuktech AD1003EU", "value_mohm": 94 },
+          { "tool": "ALIENTEK OA1", "value_mohm": 94 }
+        ],
+        "emarker_kws": {
+          "header": "0xFF00A841",
+          "cable_type": "Passive",
+          "id_header": "0x18602E87",
+          "cert_stat": "USB2.0",
+          "max_vbus_handling": "0x00000000",
+          "max_vbus": "50V 5A",
+          "cable_latency": "1-2m EPR",
+          "product_vdo": "0x000A4640",
+          "vendor": "Injoinic"
+        },
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x18602e87",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x00000000",
+          "length": "2m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x000a4640",
+          "vid": "0x2e87 Injoinic"
+        },
+        "charging_tests": [
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на коврике для мыши",
+            "initial_battery_pct": 13,
+            "test_no": 1,
+            "points": [
+              { "time_min": 3, "current_a": 5, "temp_connector_c": 31.2, "temp_phone_c": 30.7 },
+              { "time_min": 6, "current_a": 5, "temp_connector_c": 33.5, "temp_phone_c": 33.3 },
+              { "time_min": 8, "current_a": 5, "temp_connector_c": 34.4, "temp_phone_c": 34.6 },
+              { "time_min": 10.5, "current_a": 5, "temp_connector_c": 35.5, "temp_phone_c": 35.7 },
+              { "time_min": 12.17, "current_a": 5, "temp_connector_c": 36.9, "temp_phone_c": 37.5 },
+              { "time_min": 14.5, "current_a": 5, "temp_connector_c": 36.5, "temp_phone_c": 37.4 },
+              { "time_min": 15.5, "current_a": 3, "note": "троттлинг до 3А" },
+              { "time_min": 16.5, "battery_pct": 61 }
+            ]
+          },
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на коврике для мыши",
+            "initial_battery_pct": 7,
+            "test_no": 2,
+            "points": [
+              { "time_min": 3, "current_a": 5, "temp_connector_c": 30, "temp_phone_c": 29.7 },
+              { "time_min": 6, "current_a": 5, "temp_connector_c": 33, "temp_phone_c": 32.4 },
+              { "time_min": 9, "current_a": 5, "temp_connector_c": 33.2, "temp_phone_c": 34 },
+              { "time_min": 11.5, "current_a": 5, "temp_connector_c": 34.1, "temp_phone_c": 34.7 },
+              { "time_min": 14, "current_a": 5, "temp_connector_c": 34.6, "temp_phone_c": 35.7 },
+              { "time_min": 16.5, "current_a": 5, "temp_connector_c": 34.3, "temp_phone_c": 36 },
+              { "time_min": 17.5, "current_a": 3, "note": "троттлинг до 3А" },
+              { "time_min": 18, "current_a": 5, "battery_pct": 61, "note": "опять врубило 5А, но потом опять быстро упало до 3А" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cuktech-klc-7421",
+    "name": "Cuktech KLC-7421",
+    "brand": "Cuktech",
+    "model": "KLC-7421",
+    "length_m": 1,
+    "rated_power_w": null,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5.03, "voltage_source_v": 19.67, "voltage_device_v": 19.03 },
+          { "current_a": 4.91, "voltage_source_v": 8.81, "voltage_device_v": 8.17 }
+        ],
+        "resistance": [],
+        "emarker_kws": {
+          "header": "0xFF00A841",
+          "cable_type": "Passive",
+          "id_header": "0x18602B01",
+          "cert_stat": "USB2.0",
+          "max_vbus_handling": "0x00000A32",
+          "max_vbus": "50V 5A",
+          "cable_latency": "0-1m EPR",
+          "product_vdo": "0x000A2640",
+          "vendor": "CUKTECH"
+        },
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x18602b01",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x40936d36",
+          "length": "<1m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x000a2640",
+          "vid": "0x2b01 Zimi"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cuktech-no6-ctc620p",
+    "name": "Cuktech No.6 CTC620P",
+    "brand": "Cuktech",
+    "model": "No.6 CTC620P",
+    "length_m": 2,
+    "rated_power_w": 240,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5.04, "voltage_source_v": 19.67, "voltage_device_v": 18.91 },
+          { "current_a": 4.9, "voltage_source_v": 8.93, "voltage_device_v": 8.19 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK C2 Pro", "setup": "Ugreen X757", "value_mohm": 125 }
+        ],
+        "emarker_kws": {
+          "header": "0xFF00A841",
+          "cable_type": "Passive",
+          "id_header": "0x18002B01",
+          "cert_stat": "USB2.0",
+          "max_vbus_handling": "0x00000000",
+          "max_vbus": "50V 5A",
+          "cable_latency": "UnknowEPR",
+          "product_vdo": "0x000A0640",
+          "vendor": "CUKTECH"
+        },
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x18002b01",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x40926d25",
+          "length": null,
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x000a0640",
+          "vid": "0x2b01 Zimi"
+        },
+        "charging_tests": [
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Воткнул кабель дисплеем к ближе к смартфону. Телефон лежал на коврике для мыши. Температура в помещении приблизительно 25.5 °C",
+            "initial_battery_pct": 6,
+            "test_no": 1,
+            "points": [
+              { "time_min": 2.5, "current_a": 5, "temp_connector_c": 32, "temp_phone_c": 30 },
+              { "time_min": 4.5, "current_a": 5, "temp_connector_c": 35, "temp_phone_c": 33 },
+              { "time_min": 7, "current_a": 5, "temp_connector_c": 37, "temp_phone_c": 35 },
+              { "time_min": 9, "current_a": 5, "temp_connector_c": 38.2, "temp_phone_c": 36.5 },
+              { "time_min": 11, "current_a": 5, "temp_connector_c": 39, "temp_phone_c": 37.2 },
+              { "time_min": 14, "current_a": 5, "temp_connector_c": 39.6, "temp_phone_c": 38.5 },
+              { "time_min": 15.5, "current_a": 3, "note": "ток упал до 3А" },
+              { "time_min": 16.5, "current_a": 3, "temp_connector_c": 39, "temp_phone_c": 38.7 },
+              { "time_min": 17, "current_a": 3, "battery_pct": 53 }
+            ]
+          },
+          {
+            "device": "OnePlus 13",
+            "orientation": "reversed",
+            "conditions": "Воткнул кабель дисплеем к ближе к зарядному устройству. Телефон лежал на коврике для мыши. Температура в помещении приблизительно 25°C",
+            "initial_battery_pct": 7,
+            "test_no": 1,
+            "points": [
+              { "time_min": 2.75, "current_a": 5, "temp_connector_c": 29, "temp_phone_c": 28.4 },
+              { "time_min": 5, "current_a": 5, "temp_connector_c": 32, "temp_phone_c": 31 },
+              { "time_min": 7.5, "current_a": 5, "temp_connector_c": 33.8, "temp_phone_c": 33 },
+              { "time_min": 10.25, "current_a": 5, "temp_connector_c": 35, "temp_phone_c": 35.3 },
+              { "time_min": 12, "current_a": 5, "temp_connector_c": 35.7, "temp_phone_c": 36 },
+              { "time_min": 14, "current_a": 5, "temp_connector_c": 35.8, "temp_phone_c": 37.1 },
+              { "time_min": 16.5, "current_a": 5, "temp_connector_c": 36.9, "temp_phone_c": 37.5 },
+              { "time_min": 18.5, "current_a": 5, "temp_connector_c": 37, "temp_phone_c": 38.3 },
+              { "time_min": 18.67, "current_a": 3, "note": "мощность зарядки упала" },
+              { "time_min": 20, "current_a": 3, "temp_connector_c": 36.3, "temp_phone_c": 38 },
+              { "time_min": 20.5, "current_a": 3, "battery_pct": 65 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "belkin-cab015bt2mwh",
+    "name": "Belkin CAB015bt2MWH",
+    "brand": "Belkin",
+    "model": "CAB015bt2MWH",
+    "length_m": 2,
+    "rated_power_w": 240,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5.02, "voltage_source_v": 19.65, "voltage_device_v": 18.93 },
+          { "current_a": 4.91, "voltage_source_v": 8.85, "voltage_device_v": 8.12 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK C2 Pro", "setup": "Ugreen X757", "value_mohm": 121 },
+          { "tool": "ALIENTEK OA1", "value_mohm": 133 }
+        ],
+        "emarker_kws": {
+          "header": "0xFF00A841",
+          "cable_type": "Passive",
+          "id_header": "0x18600489",
+          "cert_stat": "USB2.0",
+          "max_vbus_handling": "0x000001EA",
+          "max_vbus": "50V 5A",
+          "cable_latency": "1-2m EPR",
+          "product_vdo": "0x000A4640",
+          "vendor": "0x0489"
+        },
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x18600489",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x86550000",
+          "length": "2m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x000a4640",
+          "vid": "0x0489"
+        },
+        "charging_tests": [
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на коврике для мыши. Температура в помещении приблизительно 24.5°C",
+            "initial_battery_pct": 6,
+            "test_no": 1,
+            "points": [
+              { "time_min": 4, "current_a": 5, "temp_connector_c": 31.1, "temp_phone_c": 29.4 },
+              { "time_min": 6.17, "current_a": 5, "temp_connector_c": 33.2, "temp_phone_c": 31.6 },
+              { "time_min": 8, "current_a": 5, "temp_connector_c": 34.8, "temp_phone_c": 33 },
+              { "time_min": 10, "current_a": 5, "temp_connector_c": 35.3, "temp_phone_c": 34 },
+              { "time_min": 12, "current_a": 5, "temp_connector_c": 36.2, "temp_phone_c": 34.8 },
+              { "time_min": 13.5, "current_a": 5, "temp_connector_c": 37, "temp_phone_c": 35.8 },
+              { "time_min": 16, "current_a": 5, "temp_connector_c": 36.3, "temp_phone_c": 36.1 },
+              { "time_min": 17, "current_a": 5, "temp_connector_c": 36.8, "temp_phone_c": 37 },
+              { "time_min": 19.5, "current_a": 5, "temp_connector_c": 37.5, "temp_phone_c": 37.7 },
+              { "time_min": 20.67, "current_a": 5, "temp_connector_c": 37.9, "temp_phone_c": 38 },
+              { "time_min": 21.5, "current_a": 3, "note": "троттлинг до 3А" },
+              { "time_min": 22, "current_a": 3, "battery_pct": 72 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hagibis-uc2",
+    "name": "HAGiBiS UC2",
+    "brand": "HAGiBiS",
+    "model": "UC2",
+    "length_m": 2,
+    "rated_power_w": 240,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5.15, "voltage_source_v": 9.21, "voltage_device_v": 8.41 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK OA1", "value_mohm": 139 }
+        ],
+        "emarker_kws": null,
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x18600000",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x00000000",
+          "length": "2m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x000a4640",
+          "vid": "0x0000 undefined"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hichain-1abf-0031",
+    "name": "Hichain 1ABF-0031",
+    "brand": "Hichain",
+    "model": "1ABF-0031",
+    "length_m": 2,
+    "rated_power_w": 240,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5.01, "voltage_source_v": 8.8, "voltage_device_v": 8.2 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK OA1", "value_mohm": 93 }
+        ],
+        "emarker_kws": null,
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x18602e87",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x00020002",
+          "length": "2m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x000a4640",
+          "vid": "0x2e87 Injoinic"
+        },
+        "charging_tests": [
+          {
+            "device": "OnePlus 13",
+            "orientation": "normal",
+            "conditions": "Телефон лежал на коврике для мыши. Температура в помещении приблизительно 23°C. Температуру корпуса крышки самого разъёма не получилось померить, так как поверхность там отражающая излучение",
+            "initial_battery_pct": 8,
+            "test_no": 1,
+            "points": [
+              { "time_min": 3.5, "current_a": 5, "temp_phone_c": 30.4 },
+              { "time_min": 7, "current_a": 5, "temp_phone_c": 33 },
+              { "time_min": 9.75, "current_a": 5, "temp_phone_c": 34.3 },
+              { "time_min": 12, "current_a": 5, "temp_phone_c": 35.1 },
+              { "time_min": 15, "current_a": 5, "temp_phone_c": 36.7 },
+              { "time_min": 17, "current_a": 3, "temp_phone_c": 37.2, "note": "троттлинг до 3А" },
+              { "time_min": 18, "current_a": 5, "battery_pct": 66 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ugourd",
+    "name": "Ugourd",
+    "brand": "Ugourd",
+    "model": null,
+    "length_m": 2,
+    "rated_power_w": 240,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5, "voltage_source_v": 9.31, "voltage_device_v": 8.32 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK OA1", "value_mohm": 187 }
+        ],
+        "emarker_kws": null,
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x18600000",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x00000000",
+          "length": "2m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x000a4640",
+          "vid": "0x0000 undefined"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vention-tribf",
+    "name": "Vention TRIBF",
+    "brand": "Vention",
+    "model": "TRIBF",
+    "length_m": 2,
+    "rated_power_w": 240,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5.08, "voltage_source_v": 9.2, "voltage_device_v": 8.28 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK OA1", "value_mohm": 165 }
+        ],
+        "emarker_kws": null,
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x18600000",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x00000000",
+          "length": "2m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0xff0a4640",
+          "vid": "0x0000 undefined"
+        }
+      }
+    ]
+  },
+  {
+    "id": "anker-a110a-cable",
+    "name": "Anker комплектный к повербанку A110A",
+    "brand": "Anker",
+    "model": "A110A cable",
+    "length_m": 1,
+    "rated_power_w": 240,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5, "voltage_source_v": 8.95, "voltage_device_v": 8.35 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK OA1", "value_mohm": 99 }
+        ],
+        "emarker_kws": null,
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x1860291a",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x80600000",
+          "length": "<1m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x000a2640",
+          "vid": "0x291a Anker"
+        }
+      }
+    ]
+  },
+  {
+    "id": "anker-a82e2012",
+    "name": "Anker A82E2012",
+    "brand": "Anker",
+    "model": "A82E2012",
+    "length_m": 1.8,
+    "rated_power_w": 240,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5.12, "voltage_source_v": 9.02, "voltage_device_v": 8.23 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK OA1", "value_mohm": 138 }
+        ],
+        "emarker_kws": null,
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x1800291a",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x82e20000",
+          "length": "2m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x000a4e40",
+          "vid": "0x291a Anker"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vention-tsibh",
+    "name": "Vention TSIBH",
+    "brand": "Vention",
+    "model": "TSIBH",
+    "length_m": 2,
+    "rated_power_w": 240,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5.12, "voltage_source_v": 8.32, "voltage_device_v": 9.17, "status": "anomaly" }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK OA1", "value_mohm": 212 }
+        ],
+        "emarker_kws": null,
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x18600000",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x00000000",
+          "length": "2m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x000a4640",
+          "vid": "0x0000 undefined"
+        }
+      }
+    ]
+  },
+  {
+    "id": "cabletime-cu07l",
+    "name": "Cabletime CU07L",
+    "brand": "Cabletime",
+    "model": "CU07L",
+    "length_m": 2,
+    "rated_power_w": 240,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5, "voltage_source_v": 9.04, "voltage_device_v": 8.18 }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK OA1", "value_mohm": 164 }
+        ],
+        "emarker_kws": null,
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x18600000",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x00000000",
+          "length": "2m",
+          "hw_fw": "HW:00 FW:00",
+          "cable_vdo": "0x000a4640",
+          "vid": "0x0000 undefined"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hagibis-uap20a",
+    "name": "HAGiBiS UAP20A",
+    "brand": "HAGiBiS",
+    "model": "UAP20A",
+    "length_m": 2,
+    "rated_power_w": 240,
+    "instances": [
+      {
+        "id": "a",
+        "note": "",
+        "voltage_drop": [
+          { "current_a": 5, "voltage_source_v": 8.26, "voltage_device_v": 9.07, "status": "anomaly" }
+        ],
+        "resistance": [
+          { "tool": "ALIENTEK OA1", "value_mohm": 146 }
+        ],
+        "emarker_kws": null,
+        "emarker_alientek": {
+          "power": "240W EPR",
+          "pd_version": "PD3.1",
+          "cable_type": "Passive",
+          "speed": "480Mbps",
+          "id_header": "0x18600000",
+          "cert_stat": "USB2.0 / USB2.0",
+          "product": "0x00000000",
+          "length": "2m",
+          "hw_fw": "HW:0f FW:0f",
+          "cable_vdo": "0xff0a4640",
+          "vid": "0x0000 undefined"
+        }
+      }
+    ]
+  },
+  {
+    "id": "hagibis-tac10",
+    "name": "HAGiBiS TAC10",
+    "brand": "HAGiBiS",
+    "model": "TAC10",
+    "length_m": null,
+    "rated_power_w": null,
+    "instances": [
+      {
+        "id": "a",
+        "note": "данные только из таблицы сопротивления",
+        "voltage_drop": [],
+        "resistance": [
+          { "tool": "ALIENTEK OA1", "value_mohm": 252 }
+        ],
+        "emarker_kws": null,
+        "emarker_alientek": null
+      }
+    ]
+  }
+]
