@@ -2,50 +2,200 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <title>Таблица из JSON</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>База кабелей — замеры падения напряжения</title>
   <style>
-    table {
-      border-collapse: collapse;
-      margin-top: 12px;
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 20px;
+      background: #fafafa;
+      color: #222;
     }
 
-    th,
-    td {
-      border: 1px solid #bbb;
-      padding: 6px 10px;
-      text-align: left;
+    h1 {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .search {
+      flex: 1;
+      min-width: 200px;
+      padding: 8px 12px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .counter {
+      padding: 8px 12px;
+      font-size: 14px;
+      color: #555;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14px;
     }
 
     th {
-      background: #f5f5f5;
+      background: #f0f0f0;
+      text-align: left;
+      padding: 8px 10px;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      border-bottom: 2px solid #ccc;
+      position: sticky;
+      top: 0;
+    }
+
+    th:hover {
+      background: #e4e4e4;
+    }
+
+    th .arrow {
+      color: #888;
+      font-size: 11px;
+      margin-left: 3px;
+    }
+
+    td {
+      padding: 6px 10px;
+      border-bottom: 1px solid #eee;
+      white-space: nowrap;
+    }
+
+    tr:hover td {
+      background: #f7f7ff;
+    }
+
+    /* Группируем замеры одного экземпляра — лёгкая разделительная полоса */
+    tr.new-instance td {
+      border-top: 2px solid #cfd8ff;
+    }
+
+    td.notes {
+      white-space: normal;
+      max-width: 300px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .empty {
+      color: #bbb;
+    }
+
+    .warn {
+      background: #fff4e0 !important;
+      color: #b05200;
+      font-weight: 600;
+    }
+
+    .good { color: #0a7a2e; }
+    .bad  { color: #b00020; font-weight: 600; }
+
+    .instance-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 10px;
+      background: #e8edff;
+      color: #3b4aa0;
+      font-size: 12px;
+      font-weight: 600;
     }
 
     .error {
       color: #b00020;
+      padding: 12px;
+    }
+
+    @media (max-width: 600px) {
+      body { margin: 10px; font-size: 13px; }
+      h1 { font-size: 18px; }
+      td, th { padding: 5px 6px; font-size: 13px; }
     }
   </style>
 </head>
 <body>
-  <h1>Данные из data.json</h1>
-  <div id="app">Загрузка...</div>
+  <h1>База кабелей — замеры падения напряжения</h1>
+  <div class="subtitle">
+    Кликните по заголовку для сортировки.
+    Кабели с одинаковым названием и одинаковым значком <span class="instance-badge" style="font-size:11px">#X</span>
+    — это несколько замеров одного и того же физического кабеля.
+  </div>
+
+  <div class="controls">
+    <input
+      class="search"
+      id="search"
+      type="search"
+      placeholder="Поиск по названию или примечаниям..."
+      autocomplete="off"
+    >
+    <div class="counter" id="counter">Загрузка...</div>
+  </div>
+
+  <div class="table-wrap">
+    <div id="app">Загрузка...</div>
+  </div>
 
   <script>
+    const COLUMNS = [
+      { key: "display_name",     label: "Название",            type: "text" },
+      { key: "length_m",         label: "Длина (м)",           type: "num" },
+      { key: "power_w",          label: "Мощность (Вт)",       type: "num" },
+      { key: "current_a",        label: "Ток (А)",             type: "num" },
+      { key: "voltage_source_v", label: "U источника (В)",     type: "num" },
+      { key: "voltage_device_v", label: "U устройства (В)",    type: "num" },
+      { key: "drop_v",           label: "Падение (В)",         type: "num", computed: true },
+      { key: "drop_pct",         label: "Падение (%)",         type: "num", computed: true },
+      { key: "notes",            label: "Дополнительно" }
+    ];
+
     const app = document.getElementById("app");
+    const counter = document.getElementById("counter");
+    const searchInput = document.getElementById("search");
 
-    function toText(value) {
-      if (value === null || value === undefined) {
-        return "";
-      }
-
-      if (typeof value === "object") {
-        return JSON.stringify(value);
-      }
-
-      return String(value);
-    }
+    let allRows = [];
+    let filteredRows = [];
+    let sortKey = "display_name";
+    let sortDir = 1;
 
     function escapeHtml(text) {
-      return text
+      return String(text)
         .replaceAll("&", "&amp;")
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;")
@@ -53,59 +203,209 @@
         .replaceAll("'", "&#39;");
     }
 
-    async function showTable() {
+    function enrichRow(row) {
+      const src = row.voltage_source_v;
+      const dev = row.voltage_device_v;
+      if (typeof src === "number" && typeof dev === "number") {
+        const drop = +(src - dev).toFixed(3);
+        row.drop_v = drop;
+        row.drop_pct = src !== 0 ? +((drop / src) * 100).toFixed(2) : null;
+      } else {
+        row.drop_v = null;
+        row.drop_pct = null;
+      }
+    }
+
+    // Главная функция: формируем отображаемое имя и считаем,
+    // сколько экземпляров у каждой модели.
+    function buildDisplayNames(rows) {
+      // Группируем по name
+      const byName = new Map();
+      for (const row of rows) {
+        if (!byName.has(row.name)) byName.set(row.name, new Set());
+        // instance_id = null/undefined/"": считаем как один экземпляр
+        byName.get(row.name).add(row.instance_id || "single");
+      }
+
+      // Для каждой модели: если экземпляров > 1, то нужен бейдж
+      for (const row of rows) {
+        const instances = byName.get(row.name);
+        const needsBadge = instances.size > 1 && row.instance_id;
+        row._needsBadge = needsBadge;
+        row.display_name = row.name; // имя без sn
+      }
+    }
+
+    function fmtNum(value, decimals = 2) {
+      if (value === null || value === undefined || value === "") {
+        return { text: "—", isEmpty: true };
+      }
+      const num = Number(value);
+      if (!Number.isFinite(num)) {
+        return { text: String(value), isEmpty: false };
+      }
+      const text = decimals > 0 ? num.toFixed(decimals).replace(/\.?0+$/, "") : String(num);
+      return { text, isEmpty: false };
+    }
+
+    function renderTable() {
+      if (!filteredRows.length) {
+        app.innerHTML = "<div class='error'>Ничего не найдено.</div>";
+        return;
+      }
+
+      let html = "<table><thead><tr>";
+      for (const col of COLUMNS) {
+        let arrow = "";
+        if (sortKey === col.key) {
+          arrow = `<span class="arrow">${sortDir === 1 ? "▲" : "▼"}</span>`;
+        }
+        html += `<th data-key="${col.key}">${escapeHtml(col.label)}${arrow}</th>`;
+      }
+      html += "</tr></thead><tbody>";
+
+      let prevInstanceKey = null;
+
+      for (const row of filteredRows) {
+        // Ключ экземпляра: для группировки замеров одного кабеля
+        const currentInstanceKey = row.name + "|" + (row.instance_id || "");
+        const isNewInstance = currentInstanceKey !== prevInstanceKey;
+        prevInstanceKey = currentInstanceKey;
+
+        html += `<tr${isNewInstance ? ' class="new-instance"' : ""}>`;
+
+        for (const col of COLUMNS) {
+          const value = row[col.key];
+
+          if (col.key === "display_name") {
+            // Отображаем имя + бейдж экземпляра
+            let cell = escapeHtml(row.display_name);
+            if (row._needsBadge && row.instance_id) {
+              cell += `<span class="instance-badge">#${escapeHtml(row.instance_id)}</span>`;
+            }
+            html += `<td>${cell}</td>`;
+          } else if (col.type === "num") {
+            const decimals = col.key === "drop_pct" ? 2
+                           : col.key === "drop_v" ? 3
+                           : 2;
+            const { text, isEmpty } = fmtNum(value, decimals);
+            let cls = "num";
+
+            if (col.key === "voltage_device_v" && row.drop_v !== null && row.drop_v < 0) {
+              cls += " warn";
+            }
+            if (col.key === "drop_pct" && value !== null) {
+              if (value < 0) cls += " warn";
+              else if (value >= 10) cls += " bad";
+              else if (value <= 3) cls += " good";
+            }
+            if (col.key === "drop_v" && value !== null && value < 0) {
+              cls += " warn";
+            }
+            if (isEmpty) cls += " empty";
+
+            html += `<td class="${cls}">${escapeHtml(text)}</td>`;
+          } else if (col.key === "notes") {
+            const text = value === null || value === undefined || value === "" ? "" : String(value);
+            html += `<td class="notes">${text ? escapeHtml(text) : '<span class="empty">—</span>'}</td>`;
+          } else {
+            const text = value === null || value === undefined || value === "" ? "" : String(value);
+            html += `<td>${text ? escapeHtml(text) : '<span class="empty">—</span>'}</td>`;
+          }
+        }
+
+        html += "</tr>";
+      }
+
+      html += "</tbody></table>";
+      app.innerHTML = html;
+
+      counter.textContent = `Замеров: ${filteredRows.length} из ${allRows.length}`;
+
+      document.querySelectorAll("th[data-key]").forEach(th => {
+        th.addEventListener("click", () => {
+          const key = th.dataset.key;
+          if (sortKey === key) {
+            sortDir = -sortDir;
+          } else {
+            sortKey = key;
+            sortDir = 1;
+          }
+          applySort();
+          renderTable();
+        });
+      });
+    }
+
+    function applySort() {
+      if (!sortKey) return;
+      const col = COLUMNS.find(c => c.key === sortKey);
+      const isNum = col && col.type === "num";
+
+      filteredRows.sort((a, b) => {
+        let va = a[sortKey];
+        let vb = b[sortKey];
+
+        if (isNum) {
+          const na = va === null || va === undefined ? -Infinity : Number(va);
+          const nb = vb === null || vb === undefined ? -Infinity : Number(vb);
+          return (na - nb) * sortDir;
+        }
+
+        va = (va === null || va === undefined) ? "" : String(va).toLowerCase();
+        vb = (vb === null || vb === undefined) ? "" : String(vb).toLowerCase();
+        return va.localeCompare(vb, "ru") * sortDir;
+      });
+    }
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      filteredRows = allRows.filter(row => {
+        if (!q) return true;
+        const name = String(row.display_name || "").toLowerCase();
+        const notes = String(row.notes || "").toLowerCase();
+        return name.includes(q) || notes.includes(q);
+      });
+      if (sortKey) applySort();
+      renderTable();
+    }
+
+    async function loadData() {
       try {
         const response = await fetch("data.json");
-
         if (!response.ok) {
           throw new Error(`Не удалось загрузить data.json: HTTP ${response.status}`);
         }
 
         const data = await response.json();
-
-        // Если у вас просто массив объектов:
-        // [ { ... }, { ... } ]
-        //
-        // Или если позже сделаете так:
-        // { "items": [ { ... }, { ... } ] }
         const rows = Array.isArray(data) ? data : (data.items ?? data.rows ?? []);
 
         if (!Array.isArray(rows) || rows.length === 0) {
-          app.textContent = "Данные пустые или не являются списком.";
+          app.innerHTML = "<div class='error'>Данные пустые.</div>";
           return;
         }
 
-        // Собираем все ключи из всех объектов.
-        // Это полезно, если в разных строках могут быть немного разные поля.
-        const headers = [...new Set(rows.flatMap(row => Object.keys(row)))];
+        allRows = rows;
+        allRows.forEach(enrichRow);
+        buildDisplayNames(allRows);
 
-        let html = "<table><thead><tr>";
+        // По умолчанию сортируем по имени + экземпляру,
+        // чтобы замеры одного кабеля шли подряд
+        allRows.sort((a, b) => {
+          const keyA = a.display_name + "|" + (a.instance_id || "");
+          const keyB = b.display_name + "|" + (b.instance_id || "");
+          return keyA.localeCompare(keyB, "ru");
+        });
 
-        for (const header of headers) {
-          html += `<th>${escapeHtml(toText(header))}</th>`;
-        }
-
-        html += "</tr></thead><tbody>";
-
-        for (const row of rows) {
-          html += "<tr>";
-
-          for (const header of headers) {
-            html += `<td>${escapeHtml(toText(row[header] ?? ""))}</td>`;
-          }
-
-          html += "</tr>";
-        }
-
-        html += "</tbody></table>";
-
-        app.innerHTML = html;
+        filteredRows = allRows.slice();
+        renderTable();
       } catch (error) {
-        app.innerHTML = `<p class="error">${escapeHtml(error.message)}</p>`;
+        app.innerHTML = `<div class="error">${escapeHtml(error.message)}</div>`;
       }
     }
 
-    showTable();
+    searchInput.addEventListener("input", applyFilter);
+    loadData();
   </script>
 </body>
 </html>
