@@ -3,276 +3,458 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>База кабелей — замеры падения напряжения</title>
+  <title>База кабелей</title>
   <style>
     * { box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      margin: 20px;
-      background: #fafafa;
-      color: #222;
+      margin: 0; padding: 20px;
+      background: #fafafa; color: #222;
     }
-    h1 { font-size: 22px; margin-bottom: 4px; }
-    .subtitle { color: #666; margin-bottom: 16px; font-size: 14px; }
-    .controls { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    .subtitle { color: #666; margin-bottom: 20px; font-size: 14px; }
+    
+    .controls {
+      display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
+    }
     .search {
-      flex: 1; min-width: 200px; padding: 8px 12px;
-      font-size: 14px; border: 1px solid #ccc; border-radius: 6px;
+      flex: 1; min-width: 200px; padding: 10px 14px;
+      font-size: 15px; border: 1px solid #ccc; border-radius: 8px;
     }
-    .counter {
-      padding: 8px 12px; font-size: 14px; color: #555;
-      background: #fff; border: 1px solid #ddd; border-radius: 6px; white-space: nowrap;
+    
+    .cable-list {
+      display: grid; gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     }
-    .table-wrap {
-      overflow-x: auto; background: #fff;
-      border: 1px solid #ddd; border-radius: 8px;
+    
+    .cable-card {
+      background: #fff; border: 1px solid #ddd; border-radius: 10px;
+      padding: 16px; cursor: pointer; transition: all 0.2s;
     }
-    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    .cable-card:hover {
+      border-color: #4a90e2; box-shadow: 0 2px 8px rgba(74, 144, 226, 0.15);
+    }
+    .cable-name { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .cable-meta { font-size: 13px; color: #666; }
+    
+    .back-btn {
+      display: inline-block; margin-bottom: 16px; padding: 8px 16px;
+      background: #4a90e2; color: #fff; border: none; border-radius: 6px;
+      cursor: pointer; font-size: 14px; text-decoration: none;
+    }
+    .back-btn:hover { background: #357abd; }
+    
+    .cable-detail h2 { margin-top: 0; }
+    .specs {
+      background: #f5f5f5; padding: 16px; border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .specs-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .spec-item { font-size: 14px; }
+    .spec-label { color: #666; font-size: 12px; }
+    .spec-value { font-weight: 500; }
+    
+    .tabs {
+      display: flex; gap: 4px; margin-bottom: 16px;
+      border-bottom: 2px solid #ddd;
+    }
+    .tab {
+      padding: 10px 16px; cursor: pointer; border: none; background: none;
+      font-size: 14px; color: #666; border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+    }
+    .tab.active {
+      color: #4a90e2; border-bottom-color: #4a90e2; font-weight: 600;
+    }
+    .tab:hover:not(.active) { color: #333; }
+    
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    
+    table {
+      width: 100%; border-collapse: collapse; background: #fff;
+      border-radius: 8px; overflow: hidden; font-size: 14px;
+    }
     th {
-      background: #f0f0f0; text-align: left; padding: 8px 10px;
-      cursor: pointer; user-select: none; white-space: nowrap;
-      border-bottom: 2px solid #ccc; position: sticky; top: 0;
+      background: #f0f0f0; text-align: left; padding: 10px 12px;
+      font-weight: 600; border-bottom: 2px solid #ddd;
     }
-    th:hover { background: #e4e4e4; }
-    th .arrow { color: #888; font-size: 11px; margin-left: 3px; }
-    td { padding: 6px 10px; border-bottom: 1px solid #eee; white-space: nowrap; }
-    tr:hover td { background: #f7f7ff; }
-    tr.new-instance td { border-top: 2px solid #cfd8ff; }
-    td.notes { white-space: normal; max-width: 300px; font-size: 13px; color: #555; }
+    td {
+      padding: 8px 12px; border-bottom: 1px solid #eee;
+    }
+    tr:hover { background: #f9f9f9; }
+    
     .num { text-align: right; font-variant-numeric: tabular-nums; }
-    .empty { color: #bbb; }
     .warn { background: #fff4e0 !important; color: #b05200; font-weight: 600; }
     .good { color: #0a7a2e; }
-    .bad  { color: #b00020; font-weight: 600; }
-    .instance-badge {
-      display: inline-block; margin-left: 6px; padding: 1px 7px;
-      border-radius: 10px; background: #e8edff; color: #3b4aa0;
-      font-size: 12px; font-weight: 600;
+    .bad { color: #b00020; font-weight: 600; }
+    
+    .instance-selector {
+      margin-bottom: 16px;
     }
-    .error { color: #b00020; padding: 12px; }
-    @media (max-width: 600px) {
-      body { margin: 10px; font-size: 13px; }
-      h1 { font-size: 18px; }
-      td, th { padding: 5px 6px; font-size: 13px; }
+    .instance-selector select {
+      padding: 8px 12px; font-size: 14px; border: 1px solid #ccc;
+      border-radius: 6px;
     }
+    
+    .no-data { color: #999; font-style: italic; }
   </style>
 </head>
 <body>
-  <h1>База кабелей — замеры падения напряжения</h1>
-  <div class="subtitle">
-    Кликните по заголовку для сортировки.
-    Кабели с одинаковым названием и значком <span class="instance-badge" style="font-size:11px">#X</span>
-    — это несколько замеров одного и того же физического кабеля.
-  </div>
-  <div class="controls">
-    <input class="search" id="search" type="search"
-      placeholder="Поиск по названию или примечаниям..." autocomplete="off">
-    <div class="counter" id="counter">Загрузка...</div>
-  </div>
-  <div class="table-wrap">
-    <div id="app">Загрузка...</div>
-  </div>
+  <div id="app"></div>
 
   <script>
-    const COLUMNS = [
-      { key: "display_name",     label: "Название",            type: "text" },
-      { key: "length_m",         label: "Длина (м)",           type: "num" },
-      { key: "power_w",          label: "Мощность (Вт)",       type: "num" },
-      { key: "current_a",        label: "Ток (А)",             type: "num" },
-      { key: "voltage_source_v", label: "U источника (В)",     type: "num" },
-      { key: "voltage_device_v", label: "U устройства (В)",    type: "num" },
-      { key: "drop_v",           label: "Падение (В)",         type: "num", computed: true },
-      { key: "drop_pct",         label: "Падение (%)",         type: "num", computed: true },
-      { key: "notes",            label: "Дополнительно" }
-    ];
-
-    const app = document.getElementById("app");
-    const counter = document.getElementById("counter");
-    const searchInput = document.getElementById("search");
-
-    let allRows = [];
-    let filteredRows = [];
-    let sortKey = "display_name";
-    let sortDir = 1;
-
-    function escapeHtml(text) {
-      return String(text)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#39;");
-    }
-
-    function enrichRow(row) {
-      const src = row.voltage_source_v;
-      const dev = row.voltage_device_v;
-      if (typeof src === "number" && typeof dev === "number") {
-        const drop = +(src - dev).toFixed(3);
-        row.drop_v = drop;
-        row.drop_pct = src !== 0 ? +((drop / src) * 100).toFixed(2) : null;
-      } else {
-        row.drop_v = null;
-        row.drop_pct = null;
-      }
-    }
-
-    function buildDisplayNames(rows) {
-      const byName = new Map();
-      for (const row of rows) {
-        if (!byName.has(row.name)) byName.set(row.name, new Set());
-        byName.get(row.name).add(row.instance_id || "single");
-      }
-      for (const row of rows) {
-        const instances = byName.get(row.name);
-        const needsBadge = instances.size > 1 && row.instance_id;
-        row._needsBadge = needsBadge;
-        row.display_name = row.name;
-      }
-    }
-
-    function fmtNum(value, decimals = 2) {
-      if (value === null || value === undefined || value === "") {
-        return { text: "—", isEmpty: true };
-      }
-      const num = Number(value);
-      if (!Number.isFinite(num)) {
-        return { text: String(value), isEmpty: false };
-      }
-      const text = decimals > 0 ? num.toFixed(decimals).replace(/\.?0+$/, "") : String(num);
-      return { text, isEmpty: false };
-    }
-
-    function renderTable() {
-      if (!filteredRows.length) {
-        app.innerHTML = "<div class='error'>Ничего не найдено.</div>";
-        return;
-      }
-      let html = "<table><thead><tr>";
-      for (const col of COLUMNS) {
-        let arrow = "";
-        if (sortKey === col.key) {
-          arrow = `<span class="arrow">${sortDir === 1 ? "▲" : "▼"}</span>`;
-        }
-        html += `<th data-key="${col.key}">${escapeHtml(col.label)}${arrow}</th>`;
-      }
-      html += "</tr></thead><tbody>";
-
-      let prevInstanceKey = null;
-      for (const row of filteredRows) {
-        const currentInstanceKey = row.name + "|" + (row.instance_id || "");
-        const isNewInstance = currentInstanceKey !== prevInstanceKey;
-        prevInstanceKey = currentInstanceKey;
-        html += `<tr${isNewInstance ? ' class="new-instance"' : ""}>`;
-
-        for (const col of COLUMNS) {
-          const value = row[col.key];
-          if (col.key === "display_name") {
-            let cell = escapeHtml(row.display_name);
-            if (row._needsBadge && row.instance_id) {
-              cell += `<span class="instance-badge">#${escapeHtml(row.instance_id)}</span>`;
-            }
-            html += `<td>${cell}</td>`;
-          } else if (col.type === "num") {
-            const decimals = col.key === "drop_pct" ? 2 : col.key === "drop_v" ? 3 : 2;
-            const { text, isEmpty } = fmtNum(value, decimals);
-            let cls = "num";
-            if (col.key === "voltage_device_v" && row.drop_v !== null && row.drop_v < 0) cls += " warn";
-            if (col.key === "drop_pct" && value !== null) {
-              if (value < 0) cls += " warn";
-              else if (value >= 10) cls += " bad";
-              else if (value <= 3) cls += " good";
-            }
-            if (col.key === "drop_v" && value !== null && value < 0) cls += " warn";
-            if (isEmpty) cls += " empty";
-            html += `<td class="${cls}">${escapeHtml(text)}</td>`;
-          } else if (col.key === "notes") {
-            const text = value === null || value === undefined || value === "" ? "" : String(value);
-            html += `<td class="notes">${text ? escapeHtml(text) : '<span class="empty">—</span>'}</td>`;
-          } else {
-            const text = value === null || value === undefined || value === "" ? "" : String(value);
-            html += `<td>${text ? escapeHtml(text) : '<span class="empty">—</span>'}</td>`;
-          }
-        }
-        html += "</tr>";
-      }
-      html += "</tbody></table>";
-      app.innerHTML = html;
-      counter.textContent = `Замеров: ${filteredRows.length} из ${allRows.length}`;
-
-      document.querySelectorAll("th[data-key]").forEach(th => {
-        th.addEventListener("click", () => {
-          const key = th.dataset.key;
-          if (sortKey === key) {
-            sortDir = -sortDir;
-          } else {
-            sortKey = key;
-            sortDir = 1;
-          }
-          applySort();
-          renderTable();
-        });
-      });
-    }
-
-    function applySort() {
-      if (!sortKey) return;
-      const col = COLUMNS.find(c => c.key === sortKey);
-      const isNum = col && col.type === "num";
-      filteredRows.sort((a, b) => {
-        let va = a[sortKey];
-        let vb = b[sortKey];
-        if (isNum) {
-          const na = va === null || va === undefined ? -Infinity : Number(va);
-          const nb = vb === null || vb === undefined ? -Infinity : Number(vb);
-          return (na - nb) * sortDir;
-        }
-        va = (va === null || va === undefined) ? "" : String(va).toLowerCase();
-        vb = (vb === null || vb === undefined) ? "" : String(vb).toLowerCase();
-        return va.localeCompare(vb, "ru") * sortDir;
-      });
-    }
-
-    function applyFilter() {
-      const q = searchInput.value.trim().toLowerCase();
-      filteredRows = allRows.filter(row => {
-        if (!q) return true;
-        const name = String(row.display_name || "").toLowerCase();
-        const notes = String(row.notes || "").toLowerCase();
-        return name.includes(q) || notes.includes(q);
-      });
-      if (sortKey) applySort();
-      renderTable();
-    }
+    const app = document.getElementById('app');
+    let cables = [];
+    let currentView = 'list';
+    let currentCable = null;
+    let currentInstance = null;
+    let currentTab = 'voltage';
 
     async function loadData() {
       try {
-        const response = await fetch("data.json");
-        if (!response.ok) {
-          throw new Error(`Не удалось загрузить data.json: HTTP ${response.status}`);
-        }
-        const data = await response.json();
-        const rows = Array.isArray(data) ? data : (data.items ?? data.rows ?? []);
-        if (!Array.isArray(rows) || rows.length === 0) {
-          app.innerHTML = "<div class='error'>Данные пустые.</div>";
-          return;
-        }
-        allRows = rows;
-        allRows.forEach(enrichRow);
-        buildDisplayNames(allRows);
-        allRows.sort((a, b) => {
-          const keyA = a.display_name + "|" + (a.instance_id || "");
-          const keyB = b.display_name + "|" + (b.instance_id || "");
-          return keyA.localeCompare(keyB, "ru");
-        });
-        filteredRows = allRows.slice();
-        renderTable();
+        const response = await fetch('cables.json');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        cables = await response.json();
+        render();
       } catch (error) {
-        app.innerHTML = `<div class="error">${escapeHtml(error.message)}</div>`;
+        app.innerHTML = `<div style="color: #b00020; padding: 20px;">Ошибка загрузки: ${error.message}</div>`;
       }
     }
 
-    searchInput.addEventListener("input", applyFilter);
+    function render() {
+      if (currentView === 'list') {
+        renderList();
+      } else {
+        renderDetail();
+      }
+    }
+
+    function renderList() {
+      let html = `
+        <h1>База кабелей</h1>
+        <div class="subtitle">Кликните на кабель, чтобы увидеть подробную информацию</div>
+        <div class="controls">
+          <input type="search" class="search" id="search" placeholder="Поиск по названию..." autocomplete="off">
+        </div>
+        <div class="cable-list" id="cable-list">
+      `;
+
+      for (const cable of cables) {
+        html += `
+          <div class="cable-card" data-id="${cable.id}">
+            <div class="cable-name">${escapeHtml(cable.name)}</div>
+            <div class="cable-meta">
+              ${cable.length_m} м • ${cable.rated_power_w || '?'} Вт
+              ${cable.instances.length > 1 ? ` • ${cable.instances.length} экз.` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      html += '</div>';
+      app.innerHTML = html;
+
+      document.querySelectorAll('.cable-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = card.dataset.id;
+          currentCable = cables.find(c => c.id === id);
+          currentInstance = currentCable.instances[0];
+          currentView = 'detail';
+          render();
+        });
+      });
+
+      document.getElementById('search').addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase();
+        document.querySelectorAll('.cable-card').forEach(card => {
+          const name = card.querySelector('.cable-name').textContent.toLowerCase();
+          card.style.display = name.includes(q) ? '' : 'none';
+        });
+      });
+    }
+
+    function renderDetail() {
+      let html = `
+        <button class="back-btn" id="back">← Назад к списку</button>
+        <div class="cable-detail">
+          <h2>${escapeHtml(currentCable.name)}</h2>
+          <div class="specs">
+            <div class="specs-grid">
+              <div class="spec-item">
+                <div class="spec-label">Бренд</div>
+                <div class="spec-value">${escapeHtml(currentCable.brand)}</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Модель</div>
+                <div class="spec-value">${escapeHtml(currentCable.model)}</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Длина</div>
+                <div class="spec-value">${currentCable.length_m} м</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Мощность</div>
+                <div class="spec-value">${currentCable.rated_power_w || '?'} Вт</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-label">Экземпляров</div>
+                <div class="spec-value">${currentCable.instances.length}</div>
+              </div>
+            </div>
+          </div>
+      `;
+
+      if (currentCable.instances.length > 1) {
+        html += `<div class="instance-selector">
+          <label>Экземпляр: </label>
+          <select id="instance-select">
+        `;
+        currentCable.instances.forEach((inst, i) => {
+          html += `<option value="${i}">#${inst.id}${inst.note ? ' - ' + escapeHtml(inst.note) : ''}</option>`;
+        });
+        html += `</select></div>`;
+      }
+
+      html += `
+          <div class="tabs">
+            <button class="tab ${currentTab === 'voltage' ? 'active' : ''}" data-tab="voltage">Падение напряжения</button>
+            <button class="tab ${currentTab === 'resistance' ? 'active' : ''}" data-tab="resistance">Сопротивление</button>
+            <button class="tab ${currentTab === 'emarker' ? 'active' : ''}" data-tab="emarker">E-marker</button>
+            <button class="tab ${currentTab === 'charging' ? 'active' : ''}" data-tab="charging">Тесты зарядки</button>
+          </div>
+          <div class="tab-content ${currentTab === 'voltage' ? 'active' : ''}" id="tab-voltage"></div>
+          <div class="tab-content ${currentTab === 'resistance' ? 'active' : ''}" id="tab-resistance"></div>
+          <div class="tab-content ${currentTab === 'emarker' ? 'active' : ''}" id="tab-emarker"></div>
+          <div class="tab-content ${currentTab === 'charging' ? 'active' : ''}" id="tab-charging"></div>
+        </div>
+      `;
+
+      app.innerHTML = html;
+
+      document.getElementById('back').addEventListener('click', () => {
+        currentView = 'list';
+        render();
+      });
+
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          currentTab = tab.dataset.tab;
+          render();
+        });
+      });
+
+      const instanceSelect = document.getElementById('instance-select');
+      if (instanceSelect) {
+        instanceSelect.addEventListener('change', (e) => {
+          currentInstance = currentCable.instances[parseInt(e.target.value)];
+          renderTabs();
+        });
+      }
+
+      renderTabs();
+    }
+
+    function renderTabs() {
+      renderVoltageTab();
+      renderResistanceTab();
+      renderEmarkerTab();
+      renderChargingTab();
+    }
+
+    function renderVoltageTab() {
+      const container = document.getElementById('tab-voltage');
+      const data = currentInstance.voltage_drop;
+
+      if (!data || data.length === 0) {
+        container.innerHTML = '<div class="no-data">Нет данных о падении напряжения</div>';
+        return;
+      }
+
+      let html = `<table>
+        <thead>
+          <tr>
+            <th>Ток (А)</th>
+            <th>U источника (В)</th>
+            <th>U устройства (В)</th>
+            <th>Падение (В)</th>
+            <th>Падение (%)</th>
+            <th>Примечания</th>
+          </tr>
+        </thead>
+        <tbody>
+      `;
+
+      for (const row of data) {
+        const drop = row.voltage_source_v - row.voltage_device_v;
+        const dropPct = (drop / row.voltage_source_v) * 100;
+        
+        let dropClass = '';
+        if (drop < 0) dropClass = 'warn';
+        else if (dropPct >= 10) dropClass = 'bad';
+        else if (dropPct <= 3) dropClass = 'good';
+
+        html += `<tr>
+          <td class="num">${row.current_a}</td>
+          <td class="num">${row.voltage_source_v}</td>
+          <td class="num">${row.voltage_device_v}</td>
+          <td class="num ${dropClass}">${drop.toFixed(2)}</td>
+          <td class="num ${dropClass}">${dropPct.toFixed(2)}</td>
+          <td>${row.notes ? escapeHtml(row.notes) : '—'}</td>
+        </tr>`;
+      }
+
+      html += '</tbody></table>';
+      container.innerHTML = html;
+    }
+
+    function renderResistanceTab() {
+      const container = document.getElementById('tab-resistance');
+      const data = currentInstance.resistance;
+
+      if (!data || data.length === 0) {
+        container.innerHTML = '<div class="no-data">Нет данных о сопротивлении</div>';
+        return;
+      }
+
+      let html = `<table>
+        <thead>
+          <tr>
+            <th>Прибор</th>
+            <th>Подключение</th>
+            <th>Сопротивление (мОм)</th>
+          </tr>
+        </thead>
+        <tbody>
+      `;
+
+      for (const row of data) {
+        html += `<tr>
+          <td>${escapeHtml(row.tool)}</td>
+          <td>${row.setup ? escapeHtml(row.setup) : '—'}</td>
+          <td class="num">${row.value_mohm}</td>
+        </tr>`;
+      }
+
+      html += '</tbody></table>';
+      container.innerHTML = html;
+    }
+
+    function renderEmarkerTab() {
+      const container = document.getElementById('tab-emarker');
+      const kws = currentInstance.emarker_kws;
+      const alien = currentInstance.emarker_alientek;
+
+      if (!kws && !alien) {
+        container.innerHTML = '<div class="no-data">Нет данных E-marker</div>';
+        return;
+      }
+
+      let html = '';
+
+      if (kws) {
+        html += `<h3>Данные KWS-X1</h3>
+          <table>
+            <tr><th>Header</th><td>${kws.header}</td></tr>
+            <tr><th>Тип кабеля</th><td>${kws.cable_type}</td></tr>
+            <tr><th>USB Speed</th><td>${kws.usb_speed}</td></tr>
+            <tr><th>Max VBUS</th><td>${kws.max_vbus}</td></tr>
+            <tr><th>Cable Latency</th><td>${kws.cable_latency}</td></tr>
+            <tr><th>Product VDO</th><td>${kws.product_vdo}</td></tr>
+            <tr><th>Vendor</th><td>${kws.vendor}</td></tr>
+          </table>
+        `;
+      }
+
+      if (alien) {
+        html += `<h3 style="margin-top: 24px;">Данные ALIENTEK C2 Pro</h3>
+          <table>
+            <tr><th>Мощность</th><td>${alien.power}</td></tr>
+            <tr><th>PD версия</th><td>${alien.pd_version}</td></tr>
+            <tr><th>Тип кабеля</th><td>${alien.cable_type}</td></tr>
+            <tr><th>Скорость</th><td>${alien.speed}</td></tr>
+            <tr><th>ID Header</th><td>${alien.id_header}</td></tr>
+            <tr><th>Напряжение</th><td>${alien.voltage}</td></tr>
+            <tr><th>Ток</th><td>${alien.current}</td></tr>
+            <tr><th>Product</th><td>${alien.product}</td></tr>
+            <tr><th>Длина</th><td>${alien.length}</td></tr>
+            <tr><th>HW/FW</th><td>${alien.hw_fw}</td></tr>
+            <tr><th>Cable VDO</th><td>${alien.cable_vdo}</td></tr>
+            <tr><th>VID</th><td>${alien.vid}</td></tr>
+          </table>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderChargingTab() {
+      const container = document.getElementById('tab-charging');
+      const data = currentInstance.charging_tests;
+
+      if (!data || data.length === 0) {
+        container.innerHTML = '<div class="no-data">Нет тестов зарядки</div>';
+        return;
+      }
+
+      let html = '';
+
+      for (const test of data) {
+        html += `<div style="margin-bottom: 24px;">
+          <h3>${escapeHtml(test.device)}${test.orientation === 'reversed' ? ' (перевёрнутый)' : ''}</h3>
+          <div style="margin-bottom: 12px; color: #666; font-size: 13px;">
+            ${test.conditions ? escapeHtml(test.conditions) : ''}
+            ${test.initial_battery_pct ? ` • Начальный заряд: ${test.initial_battery_pct}%` : ''}
+          </div>
+        `;
+
+        if (test.points && test.points.length > 0) {
+          html += `<table>
+            <thead>
+              <tr>
+                <th>Время (мин)</th>
+                <th>Ток (А)</th>
+                <th>Темп. разъёма (°C)</th>
+                <th>Темп. телефона (°C)</th>
+                <th>Заряд (%)</th>
+                <th>Примечания</th>
+              </tr>
+            </thead>
+            <tbody>
+          `;
+
+          for (const p of test.points) {
+            html += `<tr>
+              <td class="num">${p.time_min !== null ? p.time_min : '—'}</td>
+              <td class="num">${p.current_a !== null && p.current_a !== undefined ? p.current_a : '—'}</td>
+              <td class="num">${p.temp_connector_c || p.temp_c || '—'}</td>
+              <td class="num">${p.temp_phone_c || p.temp_area_c || '—'}</td>
+              <td class="num">${p.battery_pct !== null && p.battery_pct !== undefined ? p.battery_pct : '—'}</td>
+              <td>${p.note ? escapeHtml(p.note) : '—'}</td>
+            </tr>`;
+          }
+
+          html += '</tbody></table>';
+        }
+
+        html += '</div>';
+      }
+
+      container.innerHTML = html;
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
     loadData();
   </script>
 </body>
